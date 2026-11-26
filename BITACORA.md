@@ -300,3 +300,21 @@ limpiar la web vieja del servidor; keystore de release.
 El repositorio está **al día**: `origin/main` y el local coinciden. El commit `4d9ffdb` (login, control de versión,
 captura manual con esquinas, límite de 20 MB) y `aca4069` (estado de cierre) ya están subidos. Lo único que queda sin
 versionar es `APP/upload_doc.php`, una copia vieja con credenciales que **no debe subirse**: conviene borrarla.
+
+## 21. Nombre «Scanner Silog», galería sin filtros y entorno nuevo (2026-11-26)
+
+- **Nombre visible:** «Doc SILOG» → **«Scanner Silog»** (etiqueta de Android, pantallas, metadatos del PDF, README). El
+  identificador interno `com.silog.doc_silog` y el nombre del paquete Dart **no cambian**.
+- **Galería:** se quitó el selector de filtros. Toda página sale con el filtro **Documento** (máximo contraste) desde la
+  captura; quedan giro, re-recorte, borrado y reordenado.
+- **Versión:** sigue 1.1.0+2 (`AppConfig.build = 2`). Verificado contra `estado.php`: build 1 bloqueado, 2 y 3 permitidos
+  (`build_minimo` = 2). El texto `mensaje` de `silog_app_config` aún dice «Doc SILOG»: actualizarlo por SQL.
+- **Entorno de esta máquina:** Flutter 3.50.1 en `C:\flutter` (no está en el PATH), SDK Android en
+  `C:\Users\usuar\Android\sdk`, JDK de Android Studio. Con Flutter 3.50 hay que compilar con
+  `--android-skip-build-dependency-validation` (el proyecto usa AGP 9.1.0 y pide 9.1.1). Compilar con
+  `flutter build apk --release --split-per-abi ...`: el `versionCode` de arm64 es 2002 y un APK sin dividir (código 2) se
+  rechaza por «downgrade».
+- **Firma:** el APK instalado antes venía firmado con la clave de depuración de otro equipo; hubo que desinstalarlo una vez.
+  Ahora está firmado con la de esta máquina: las actualizaciones desde aquí se instalan encima. Sigue pendiente el keystore propio.
+- **Para dar de baja una versión:** publicar el APK nuevo, esperar a que se instale y recién entonces subir `build_minimo`.
+- `APP/pubspec.lock` quedó modificado localmente por el Flutter nuevo (4 dependencias menores) y no se versionó.
