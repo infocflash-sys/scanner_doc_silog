@@ -5,10 +5,10 @@ class AppConfig {
 
   /// Número de build de esta versión (el de pubspec.yaml tras el «+»). Se envía al servidor, que
   /// lo compara con `build_minimo` de la tabla silog_app_config: si es menor, la app queda bloqueada.
-  static const int build = 2;
+  static const int build = 3;
 
   /// Versión visible (la de pubspec.yaml antes del «+»).
-  static const String version = '1.1.0';
+  static const String version = '1.2.0';
   static String get versionLabel => 'v$version (build $build)';
 
   static const String estadoPath = '/api/estado.php';

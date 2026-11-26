@@ -307,8 +307,9 @@ versionar es `APP/upload_doc.php`, una copia vieja con credenciales que **no deb
   identificador interno `com.silog.doc_silog` y el nombre del paquete Dart **no cambian**.
 - **Galería:** se quitó el selector de filtros. Toda página sale con el filtro **Documento** (máximo contraste) desde la
   captura; quedan giro, re-recorte, borrado y reordenado.
-- **Versión:** sigue 1.1.0+2 (`AppConfig.build = 2`). Verificado contra `estado.php`: build 1 bloqueado, 2 y 3 permitidos
-  (`build_minimo` = 2). El texto `mensaje` de `silog_app_config` aún dice «Doc SILOG»: actualizarlo por SQL.
+- **Versión:** subida a **1.2.0+3** (`AppConfig.build = 3`), instalada en el teléfono de pruebas (versionCode 2003). Verificado contra
+  `estado.php` antes del cambio: build 1 bloqueado, 2 y 3 permitidos (`build_minimo` = 2). **`build_minimo` sigue en 2**: la 1.1.0+2
+  aún funciona; subirlo a 3 cuando el APK nuevo esté instalado en todos los equipos. El texto `mensaje` de `silog_app_config` aún dice «Doc SILOG»: actualizarlo por SQL.
 - **Entorno de esta máquina:** Flutter 3.50.1 en `C:\flutter` (no está en el PATH), SDK Android en
   `C:\Users\usuar\Android\sdk`, JDK de Android Studio. Con Flutter 3.50 hay que compilar con
   `--android-skip-build-dependency-validation` (el proyecto usa AGP 9.1.0 y pide 9.1.1). Compilar con

@@ -49,3 +49,4 @@ app.*.map.json
 
 # Sesiones del compilador de Kotlin
 .kotlin/
+/android/build/
