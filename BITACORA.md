@@ -4,7 +4,7 @@ Registro vivo del proyecto: qué es, cómo está construido, qué se hizo, qué 
 **Actualizar este archivo al cerrar cada sesión de trabajo.**
 
 - **Repositorio:** https://github.com/infocflash-sys/scanner_doc_silog (rama `main`)
-- **Última actualización:** 2026-10-28
+- **Última actualización:** 2026-11-26
 
 ---
 
@@ -289,8 +289,14 @@ procesamiento (solo reprocesa al cambiar filtro, girar o re-recortar). Galería 
 
 ## 19. Estado de cierre (2026-10-29)
 
-Versión 1.1.0+2 (build 2); APK arm64 de las 10:00. Commit `4d9ffdb` local, sin subir a GitHub.
-Pendientes: rotar claves expuestas (BD, FTP, usuarios de prueba) y actualizar `config.local.php` del servidor; subir el
-commit; borrar `APP/upload_doc.php` (copia vieja con credenciales); pruebas de campo (11–20 páginas, pieza con PDF,
+Versión 1.1.0+2 (build 2); APK arm64 de las 10:00.
+Pendientes: rotar claves expuestas (BD, FTP, usuarios de prueba) y actualizar `config.local.php` del servidor; borrar
+`APP/upload_doc.php` (copia vieja con credenciales, sin versionar); pruebas de campo (11–20 páginas, pieza con PDF,
 nombre `<pieza>-<usuario>.pdf`, bloqueo de login, BlockedScreen, sesión al minimizar, esquinas con el dedo);
 limpiar la web vieja del servidor; keystore de release.
+
+## 20. Estado en GitHub (2026-11-26)
+
+El repositorio está **al día**: `origin/main` y el local coinciden. El commit `4d9ffdb` (login, control de versión,
+captura manual con esquinas, límite de 20 MB) y `aca4069` (estado de cierre) ya están subidos. Lo único que queda sin
+versionar es `APP/upload_doc.php`, una copia vieja con credenciales que **no debe subirse**: conviene borrarla.
