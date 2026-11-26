@@ -54,7 +54,7 @@ class _DocSilogAppState extends State<DocSilogApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Doc SILOG',
+      title: 'Scanner Silog',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       home: const SplashScreen(),

@@ -1,4 +1,4 @@
-# Bitácora — Doc SILOG
+# Bitácora — Scanner Silog
 
 Registro vivo del proyecto: qué es, cómo está construido, qué se hizo, qué falló y qué falta.
 **Actualizar este archivo al cerrar cada sesión de trabajo.**

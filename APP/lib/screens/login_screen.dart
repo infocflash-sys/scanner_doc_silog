@@ -108,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   const LogoMark(size: 72).animate().fadeIn(duration: 500.ms).scale(begin: const Offset(0.85, 0.85)),
                   const SizedBox(height: 16),
-                  const Text('Doc SILOG',
+                  const Text('Scanner Silog',
                       style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Brand.text)),
                   Text('Escáner inteligente de documentos',
                       style: TextStyle(fontSize: 13, color: Brand.muted.withValues(alpha: 0.9))),

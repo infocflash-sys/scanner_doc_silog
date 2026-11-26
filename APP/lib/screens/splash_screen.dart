@@ -78,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         child: ShaderMask(
                           shaderCallback: (r) => Brand.gradient.createShader(r),
                           child: const Text(
-                            'Doc SILOG',
+                            'Scanner Silog',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 38,

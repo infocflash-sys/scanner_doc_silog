@@ -103,13 +103,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
     }
   }
 
-  void _setFilter(DocFilter f) {
-    final p = _sel;
-    if (p == null || p.filter == f) return;
-    p.filter = f;
-    _reprocess(p);
-  }
-
   void _rotate() {
     final p = _sel;
     if (p == null) return;
@@ -307,34 +300,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
                             ),
                           ],
                         ),
-                ),
-              ),
-              // Filtros
-              SizedBox(
-                height: 44,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  children: [
-                    for (final f in DocFilter.values)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(f.label),
-                          selected: sel?.filter == f,
-                          onSelected: (_) => _setFilter(f),
-                          selectedColor: Brand.green.withValues(alpha: 0.25),
-                          backgroundColor: Brand.surface2,
-                          side: BorderSide(color: sel?.filter == f ? Brand.green : Brand.border),
-                          labelStyle: TextStyle(
-                            color: sel?.filter == f ? Brand.green : Brand.text,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          showCheckmark: false,
-                        ),
-                      ),
-                  ],
                 ),
               ),
               const SizedBox(height: 12),

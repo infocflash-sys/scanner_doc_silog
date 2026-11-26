@@ -118,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const Text('Doc SILOG',
+                              const Text('Scanner Silog',
                                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Brand.text)),
                               const SizedBox(width: 8),
                               Container(

@@ -1,20 +1,19 @@
-# Doc SILOG — App Android
+# Scanner Silog — App Android
 
 Escáner de documentos para SILOG ERP. Se escanea la documentación de una **pieza** con la cámara
 del teléfono, se genera un PDF y se sube al servidor, quedando asignado a la pieza en el ERP.
 
 ## Qué hace
 
-1. Se ingresa el **ID de la pieza** (teclado numérico) y se valida contra el ERP.
+1. **Login** con el usuario del ERP (la sesión se cierra tras 8 h sin uso).
+2. Se ingresa el **ID de la pieza** (teclado numérico) y se valida contra el ERP.
    Si la pieza **ya tiene un PDF**, la app lo informa y no permite subir otro.
-2. **Cámara en vivo**: detecta la hoja en tiempo real, la resalta y, cuando está firme, dispara
-   sola (modo *Auto*; también hay modo *Manual*). Linterna y enfoque táctil. Se pueden tomar
-   varias páginas seguidas. Opcionalmente se eligen fotos de la **galería**.
-3. **Revisión** de cada página: filtros **Documento** (blanco y negro nítido, sin sombras),
-   **Gris**, **Color+** y **Original**; giro, borrado, reordenar (mantener presionado y
-   arrastrar), zoom y **editor de recorte** con 4 esquinas.
-4. Se arma un **PDF A4** multipágina y se sube con barra de progreso. Sin conexión, queda
-   guardado en el teléfono y se envía después desde el inicio.
+3. **Cámara con disparo manual** (linterna y enfoque táctil), o fotos de la **galería**. Cada foto pasa por
+   **«Ubica las esquinas»**: 4 puntos que se mueven con el dedo (con lupa), partiendo de la detección automática.
+4. **Galería de páginas**: cada página sale ya con el filtro **Documento** (máximo contraste, sin sombras), sin selector de filtros; giro, borrado,
+   reordenar, zoom y re-recorte.
+5. Se arma un **PDF A4** multipágina (máx. **20 MB**; si se pasa, se reduce y, si no alcanza, se piden menos páginas)
+   y se sube con barra de progreso. No hay cola sin conexión: si falla la red se ofrece «Reintentar».
 
 ## Cómo procesa la imagen
 
@@ -26,7 +25,7 @@ Código en `lib/services/doc_vision.dart`:
 | Detección de la hoja | Umbral de Otsu → componente clara central → esquinas extremas en las diagonales; valida convexidad y área |
 | Perspectiva | Homografía cuadrado→cuadrilátero con interpolación bilineal |
 | Filtro *Documento* | Estima la iluminación del papel (filtro de máximo + desenfoque), divide la imagen entre ella, fija negro/blanco y afila |
-| Cámara en vivo | `camerawesome`: análisis a ~480 px en vivo y foto final a resolución completa |
+| Cámara | `camerawesome`: foto a resolución completa; el recorte lo define el usuario sobre la propuesta detectada |
 
 ## Estructura
 
@@ -34,8 +33,8 @@ Código en `lib/services/doc_vision.dart`:
 lib/
 ├── core/            config (URL del servidor) y tema
 ├── models/          PiezaInfo, ScanPage, HistorialItem…
-├── screens/         splash, home, pieza, live_scan, crop, review, upload
-├── services/        api, doc_vision, image, live_detector, pdf, storage, capture_flow, temp_cleaner
+├── screens/         splash, login, auth_gate, blocked, home, pieza, live_scan, crop, review, upload
+├── services/        api, auth, app_status, doc_vision, image, pdf, storage, capture_flow, temp_cleaner
 └── widgets/         componentes y animación de bienvenida
 tools/gen_icon.py    genera el ícono (Pillow)
 test/                pruebas del motor de detección y filtros
@@ -61,14 +60,14 @@ corresponde `app-arm64-v8a-release.apk`.
 ## Configuración
 
 - **URL del servidor**: `lib/core/config.dart` (`AppConfig.baseUrl`).
-- **Servidor**: los endpoints PHP de la raíz del repositorio (`api/validar_pieza.php`,
-  `upload_doc.php`). Requieren un `config.local.php` en el servidor (ver
+- **Servidor**: los endpoints PHP de la raíz del repositorio (`api/login.php`, `api/validar_pieza.php`,
+  `api/estado.php`, `upload_doc.php`). Requieren un `config.local.php` en el servidor (ver
   `config.local.example.php`) con las credenciales de la BD y la ruta de almacenamiento.
 - **Ícono**: `python tools/gen_icon.py` y luego `dart run flutter_launcher_icons`.
 
 ## Pendiente / limitaciones conocidas
 
-- **Sin autenticación**: los endpoints no piden login ni token todavía.
+- **Versión mínima**: el servidor bloquea builds viejas (`silog_app_config.build_minimo`); al publicar, subir `version` en pubspec y `AppConfig.build` a la vez.
 - **Firma**: el APK de *release* se firma con la clave de depuración. Para distribuir o actualizar
   de forma estable hace falta un *keystore* propio.
 - La detección falla si la hoja es tan clara como el fondo (papel blanco sobre mesa blanca);

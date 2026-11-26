@@ -113,7 +113,7 @@ class PdfService {
       compress: true,
       title: 'Documentación pieza $idPieza',
       author: 'SILOG',
-      creator: 'Doc SILOG',
+      creator: 'Scanner Silog',
     );
 
     final tmp = (await getTemporaryDirectory()).path;
